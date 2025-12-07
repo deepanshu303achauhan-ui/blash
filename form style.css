@@ -1,0 +1,164 @@
+/* --- Base Reset and Font --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Using the professional Google Font */
+    background-color: #f0f4f8; /* Very light background blue/gray */
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* --- Main Container & Header --- */
+.container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Soft, professional shadow */
+    padding: 40px;
+    max-width: 700px; /* Limits the width for better readability */
+    width: 100%;
+}
+
+header h1 {
+    color: #1a202c; /* Dark text for high contrast */
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #4a5568;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 20px;
+}
+
+/* --- Fieldset and Legend (Section Styling) --- */
+fieldset {
+    border: none;
+    padding: 20px 0 10px;
+    margin-bottom: 20px;
+}
+
+legend {
+    color: #4c51bf; /* Brand color blue/purple */
+    font-size: 18px;
+    font-weight: 700;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #aeb3e4;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* --- Form Groups (Inputs) --- */
+.form-group {
+    margin-bottom: 20px;
+    width: 100%; /* Default to full width */
+    float: left; /* Necessary for half-width groups to sit side-by-side */
+}
+
+/* Styling for input labels */
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2d3748;
+}
+
+/* Styling for all input fields (text, email, date, etc.) */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus {
+    border-color: #4c51bf; /* Highlight on focus */
+    box-shadow: 0 0 0 3px rgba(76, 81, 191, 0.2);
+    outline: none;
+}
+
+/* Clearing the float for fieldsets */
+fieldset::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* --- Half-Width Inputs (for Weight, Height, Age, Religion) --- */
+@media (min-width: 500px) {
+    .form-group.half-width {
+        width: calc(50% - 10px); /* 50% width minus a bit of margin */
+        margin-right: 20px;
+    }
+    .form-group.half-width:nth-child(even) {
+        margin-right: 0;
+    }
+}
+
+/* --- Consent Section --- */
+.consent-section {
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    font-weight: 400;
+    color: #4a5568;
+    display: inline;
+}
+
+.checkbox-group a {
+    color: #4c51bf;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* --- Submit Button Styling --- */
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #4c51bf; /* Primary brand color */
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background-color: #3f439e;
+}
+
+/* Disabled state for the button (before consent is checked) */
+.submit-btn:disabled {
+    background-color: #a0aec0; /* Lighter color when disabled */
+    cursor: not-allowed;
+    opacity: 0.6;
+}
