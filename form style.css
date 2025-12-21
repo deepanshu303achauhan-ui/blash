@@ -6,8 +6,8 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif; /* Using the professional Google Font */
-    background-color: #f0f4f8; /* Very light background blue/gray */
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8;
     line-height: 1.6;
     display: flex;
     justify-content: center;
@@ -18,14 +18,14 @@ body {
 .container {
     background-color: #ffffff;
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Soft, professional shadow */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     padding: 40px;
-    max-width: 700px; /* Limits the width for better readability */
+    max-width: 700px;
     width: 100%;
 }
 
 header h1 {
-    color: #1a202c; /* Dark text for high contrast */
+    color: #1a202c;
     font-size: 28px;
     margin-bottom: 5px;
 }
@@ -37,7 +37,7 @@ header p {
     padding-bottom: 20px;
 }
 
-/* --- Fieldset and Legend (Section Styling) --- */
+/* --- Fieldset and Legend --- */
 fieldset {
     border: none;
     padding: 20px 0 10px;
@@ -45,7 +45,7 @@ fieldset {
 }
 
 legend {
-    color: #4c51bf; /* Brand color blue/purple */
+    color: #4c51bf;
     font-size: 18px;
     font-weight: 700;
     padding-bottom: 15px;
@@ -54,14 +54,13 @@ legend {
     margin-bottom: 20px;
 }
 
-/* --- Form Groups (Inputs) --- */
+/* --- Form Groups --- */
 .form-group {
     margin-bottom: 20px;
-    width: 100%; /* Default to full width */
-    float: left; /* Necessary for half-width groups to sit side-by-side */
+    width: 100%;
+    float: left;
 }
 
-/* Styling for input labels */
 label {
     display: block;
     font-weight: 600;
@@ -69,7 +68,7 @@ label {
     color: #2d3748;
 }
 
-/* Styling for all input fields (text, email, date, etc.) */
+/* --- Input Fields --- */
 input[type="text"],
 input[type="email"],
 input[type="tel"],
@@ -84,22 +83,54 @@ input[type="number"] {
 }
 
 input:focus {
-    border-color: #4c51bf; /* Highlight on focus */
+    border-color: #4c51bf;
     box-shadow: 0 0 0 3px rgba(76, 81, 191, 0.2);
     outline: none;
 }
 
-/* Clearing the float for fieldsets */
+/* --- Location Button Specific Styling --- */
+.location-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+#getLocationBtn {
+    padding: 0 15px;
+    background-color: #4c51bf;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#getLocationBtn:hover {
+    background-color: #3f439e;
+}
+
+#getLocationBtn:active {
+    transform: scale(0.95);
+}
+
+#locationStatus {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 1.2em;
+}
+
+/* --- Layout Helpers --- */
 fieldset::after {
     content: "";
     display: table;
     clear: both;
 }
 
-/* --- Half-Width Inputs (for Weight, Height, Age, Religion) --- */
 @media (min-width: 500px) {
     .form-group.half-width {
-        width: calc(50% - 10px); /* 50% width minus a bit of margin */
+        width: calc(50% - 10px);
         margin-right: 20px;
     }
     .form-group.half-width:nth-child(even) {
@@ -107,7 +138,7 @@ fieldset::after {
     }
 }
 
-/* --- Consent Section --- */
+/* --- Consent & Submit --- */
 .consent-section {
     padding-top: 20px;
     border-top: 1px solid #e2e8f0;
@@ -123,42 +154,28 @@ fieldset::after {
     margin-right: 10px;
     width: 20px;
     height: 20px;
+    cursor: pointer;
 }
 
-.checkbox-group label {
-    margin-bottom: 0;
-    font-weight: 400;
-    color: #4a5568;
-    display: inline;
-}
-
-.checkbox-group a {
-    color: #4c51bf;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-/* --- Submit Button Styling --- */
 .submit-btn {
     width: 100%;
     padding: 15px;
-    background-color: #4c51bf; /* Primary brand color */
+    background-color: #4c51bf;
     color: white;
     font-size: 18px;
     font-weight: 700;
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    transition: background-color 0.3s, opacity 0.3s;
+    transition: all 0.3s;
 }
 
 .submit-btn:hover:not(:disabled) {
     background-color: #3f439e;
 }
 
-/* Disabled state for the button (before consent is checked) */
 .submit-btn:disabled {
-    background-color: #a0aec0; /* Lighter color when disabled */
+    background-color: #a0aec0;
     cursor: not-allowed;
     opacity: 0.6;
 }
