@@ -36,7 +36,11 @@
 
                 <div class="form-group">
                     <label for="location">Location (City, State/Province)</label>
-                    <input type="text" id="location" name="location" required>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="location" name="location" placeholder="Enter location or use 📍" required>
+                        <button type="button" id="getLocationBtn" title="Get current location" style="padding: 0 15px; background: #4c51bf; color: white; border: none; border-radius: 6px; cursor: pointer; transition: opacity 0.3s;">📍</button>
+                    </div>
+                    <small id="locationStatus" style="color: #4a5568; font-size: 12px; display: block; margin-top: 5px; min-height: 18px;"></small>
                 </div>
 
                 <div class="form-group">
@@ -90,9 +94,49 @@
     <script>
         const consentCheckbox = document.getElementById('consent');
         const submitButton = document.querySelector('.submit-btn');
+        const locationInput = document.getElementById('location');
+        const getLocationBtn = document.getElementById('getLocationBtn');
+        const statusText = document.getElementById('locationStatus');
 
+        // Consent logic
         consentCheckbox.addEventListener('change', function() {
             submitButton.disabled = !this.checked;
+        });
+
+        // Geolocation logic
+        getLocationBtn.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                statusText.textContent = "Geolocation is not supported by your browser.";
+                statusText.style.color = "red";
+                return;
+            }
+
+            statusText.textContent = "Requesting access...";
+            statusText.style.color = "#4c51bf";
+            getLocationBtn.style.opacity = "0.6";
+            getLocationBtn.disabled = true;
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    
+                    // Fills the input with coordinates
+                    locationInput.value = `Lat: ${lat.toFixed(4)}, Lon: ${lon.toFixed(4)}`;
+                    
+                    statusText.textContent = "Location detected successfully!";
+                    statusText.style.color = "green";
+                    getLocationBtn.style.opacity = "1";
+                    getLocationBtn.disabled = false;
+                },
+                (error) => {
+                    statusText.textContent = "Permission denied or error. Please type manually.";
+                    statusText.style.color = "red";
+                    getLocationBtn.style.opacity = "1";
+                    getLocationBtn.disabled = false;
+                },
+                { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+            );
         });
     </script>
 
